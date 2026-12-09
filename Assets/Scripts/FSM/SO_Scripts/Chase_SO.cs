@@ -5,7 +5,7 @@ public class Chase_SO : State_SO
 {
     public override void Enter(GameObject owner, StateContext context)
     {
-
+        owner.GetComponent<MonsterAnimator>().HandleDefaultState(true);
     }
     public override void UpdateState(GameObject owner, StateContext context)
     {
@@ -14,6 +14,6 @@ public class Chase_SO : State_SO
     }
     public override void Exit(GameObject owner, StateContext context)
     {
-        
+        owner.GetComponent<MonsterAnimator>().HandleDefaultState(false);
     }
 }

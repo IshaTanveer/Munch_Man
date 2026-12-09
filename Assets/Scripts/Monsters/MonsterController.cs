@@ -1,7 +1,8 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using System;
 
 public class MonsterController : MonoBehaviour{
+    public event Action<Vector2> OnDirectionChanged;
     Vector2 currentTarget;
     [SerializeField] private Transform player;
     Vector2 currentDirection;
@@ -31,7 +32,10 @@ public class MonsterController : MonoBehaviour{
     }
     public Vector2 CurrentDirection {
         get => currentDirection;
-        set => currentDirection = value;
+        set {
+            currentDirection = value;
+            OnDirectionChanged?.Invoke(currentDirection);
+        }
     }
     public Vector2 FinalTarget
     {
@@ -71,7 +75,7 @@ public class MonsterController : MonoBehaviour{
         {
             result = MonsterAINavigation.GetNextInterMediateTarget(currentDirection, npcPosition, finalTarget);
         }
-        currentDirection = result.newDir;
+        CurrentDirection = result.newDir;
         currentTarget = result.newTarget;
     }
 }
