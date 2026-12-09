@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     GridManager grid;
     //public event Action<bool> OnMoveStateChanged;
     public event Action<Vector2> OnDirectionChanged;
+    public Vector2 PlayerDirection => currentInputDir;
     void Start()
     {
         shouldMove = true;

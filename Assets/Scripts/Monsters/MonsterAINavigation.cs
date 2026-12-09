@@ -1,5 +1,7 @@
+using Unity.InferenceEngine;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public static class MonsterAINavigation
 {
@@ -23,7 +25,7 @@ public static class MonsterAINavigation
         {
             //get the cell position of each walkable neighbour
             Vector3 neighbourPos = grid.GetNeighbourPosition(npcPosition, walkableDir);
-            //find the distance to target
+            //find the distance to target and return the closest cell
             float distanceToTarget = Vector3.Distance(neighbourPos, finalTarget);
             if(distanceToTarget < minDistance)
             {
@@ -34,6 +36,26 @@ public static class MonsterAINavigation
         }
         if(resultPos == npcPosition) throw new System.Exception("Check intermidiate AI Navigation Class");
         return (newDir, resultPos); //return both direction and target
+    }
+    public static (Vector2 newDir, Vector3 resultPos) GetNextRandomTarget(Vector2 currentDir, Vector3 npcPosition)
+    {
+        GridManager grid = GridManager.Instance;
+        List<Vector2> walkableDirections = new List<Vector2>();
+        //looping through all the possible directions to find teh walkable ones
+        foreach(Vector2 possibleDirection in GetValidDirections()) 
+        {
+            if(Is180DegreeTurn(currentDir, possibleDirection)) continue;
+            if(grid.IsNeighbourCellWalkable(npcPosition, possibleDirection))
+            {
+                walkableDirections.Add(possibleDirection);
+            }
+        }
+        //return one of the neighbours randomly
+        Vector3 randomTarget = npcPosition;
+        Vector2 randomDir =  walkableDirections[Random.Range(0, walkableDirections.Count)];
+        randomTarget = grid.GetNeighbourPosition(npcPosition, randomDir);
+        if(randomTarget == npcPosition) throw new System.Exception("Check intermidiate AI Navigation Class");
+        return (randomDir, randomTarget);
     }
     public static bool Is180DegreeTurn(Vector2 oldDir, Vector2 newDir)
     {

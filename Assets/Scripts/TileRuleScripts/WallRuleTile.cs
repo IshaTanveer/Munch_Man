@@ -3,7 +3,7 @@ using UnityEngine.Tilemaps;
 using System.Collections;
 using System.Collections.Generic;
 
-[CreateAssetMenu(fileName = "Wall", menuName = "2D/Tiles/Wall")]
+[CreateAssetMenu(fileName = "Wall", menuName = "MunchMan/Tiles/Wall")]
 public class WallRuleTile: RuleTile<WallRuleTile.Neighbor>
 {
     public List<TileBase> pathTiles = new();

@@ -1,14 +1,30 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class MonsterController : MonoBehaviour{
     Vector2 currentTarget;
+    [SerializeField] private Transform player;
     Vector2 currentDirection;
     [SerializeField] float speed  = 3.0f;
-    [SerializeField] Transform targetTransform;
+    bool isScared = false;
+    //[SerializeField] Transform targetTransform;
+    [SerializeField] float chaseDistanceThreshold = 10.0f;
+    [SerializeField] float chaseTimer = 20.0f;
     Vector2 finalTarget;
-    public Vector2 FinalTarget => finalTarget;
     [SerializeField] MonsterConf_SO monsterConf;
+    public bool IsScared {
+        get => isScared;
+        set => isScared = value;
+    }
     public MonsterConf_SO MonsterConf => monsterConf;
+    public float ChaseDistanceThreshold {
+        get => chaseDistanceThreshold;
+        set => chaseDistanceThreshold = value;
+    }
+    public float ChaseTimer {
+        get => chaseTimer;
+        set => chaseTimer = value;
+    }
     public Vector2 CurrentTarget {
         get => currentTarget;
         set => currentTarget = value;
@@ -17,27 +33,44 @@ public class MonsterController : MonoBehaviour{
         get => currentDirection;
         set => currentDirection = value;
     }
+    public Vector2 FinalTarget
+    {
+        get => finalTarget;
+        set => finalTarget = gridManager.GetCurrentCellPosition(value);
+    }
+    public Transform Player =>  player;
     GridManager gridManager;
     void Start()
     {
         gridManager = GridManager.Instance;
-        GetIntermediateTarget(transform.position, targetTransform.position);
-        finalTarget = gridManager.GetCurrentCellPosition(targetTransform.position);
+        FinalTarget = gridManager.GetNonWalkablePos();
+        GetIntermediateTarget(transform.position, finalTarget, false);
+        //GetIntermediateTarget(transform.position, targetTransform.position);
+        //FinalTarget = targetTransform.position;
     }
     void Update()
     {
-        finalTarget = gridManager.GetCurrentCellPosition(targetTransform.position);
+        //FinalTarget = targetTransform.position;
         //if(gridManager.HasReachedCellCenter(currentDirection, transform.position)) //here is the problem
         if(MonsterAINavigation.HasReachedTargetCellCenter(currentDirection, transform.position, currentTarget)) 
         {
-            GetIntermediateTarget(transform.position, finalTarget);
+            GetIntermediateTarget(transform.position, finalTarget, isScared);
         }
         Debug.DrawRay(transform.position, (Vector3)currentTarget - transform.position, Color.red); //drawing the line
         transform.position = Vector2.MoveTowards(transform.position, currentTarget, speed * Time.deltaTime); //simple move
     }
-    void GetIntermediateTarget(Vector3 npcPosition, Vector3 finalTarget)
+    public virtual void SetChaseTarget(){}
+    void GetIntermediateTarget(Vector3 npcPosition, Vector3 finalTarget, bool randomMovement)
     {
-        (Vector2 newDir, Vector3 newTarget) result = MonsterAINavigation.GetNextInterMediateTarget(currentDirection, npcPosition, finalTarget);
+        (Vector2 newDir, Vector3 newTarget) result;
+        if (randomMovement)
+        {
+            result = MonsterAINavigation.GetNextRandomTarget(currentDirection, npcPosition);
+        }
+        else
+        {
+            result = MonsterAINavigation.GetNextInterMediateTarget(currentDirection, npcPosition, finalTarget);
+        }
         currentDirection = result.newDir;
         currentTarget = result.newTarget;
     }

@@ -30,11 +30,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7401832929384694556, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.5
+      value: -9
       objectReference: {fileID: 0}
     - target: {fileID: 7401832929384694556, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: 7401832929384694556, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
       propertyPath: m_LocalPosition.z
@@ -72,8 +72,50 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: 1c16d2427e50687469202e0b5e26a1d6, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4234029106247020915, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3820386772537708153, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2415141029485513304}
+    - targetCorrespondingSourceObject: {fileID: 3820386772537708153, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7680591693470444656}
   m_SourcePrefab: {fileID: 100100000, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+--- !u!1 &3588989955978100775 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3820386772537708153, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+  m_PrefabInstance: {fileID: 345117865540783710}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2415141029485513304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3588989955978100775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fd54ce6061e8bf45b3dbcebd94f2dd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateMachineManager
+  stateMachine_SO: {fileID: 11400000, guid: 2c3d6711412477a48af6c47d8a078d35, type: 2}
+--- !u!114 &7680591693470444656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3588989955978100775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e6ce75b5a846a445990436d080e74bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BetaController
+  player: {fileID: 0}
+  speed: 3
+  chaseDistanceThreshold: 10
+  chaseTimer: 20
+  monsterConf: {fileID: 11400000, guid: 3a59ec08432795a498b1c6e5a52c2dd4, type: 2}

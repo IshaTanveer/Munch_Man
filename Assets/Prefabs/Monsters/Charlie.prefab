@@ -12,17 +12,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Charlie
       objectReference: {fileID: 0}
+    - target: {fileID: 4134592466984113440, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+      propertyPath: pathPrefab
+      value: 
+      objectReference: {fileID: 1428134360110817709, guid: 2f24b035be0615647a362d5a0a51f693, type: 3}
     - target: {fileID: 4232234961992679342, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 3569500970395551451, guid: 3c30893558e1d5f428ecb29bb339698c, type: 3}
     - target: {fileID: 7401832929384694556, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: 7401832929384694556, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -2.25
       objectReference: {fileID: 0}
     - target: {fileID: 7401832929384694556, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
       propertyPath: m_LocalPosition.z
@@ -60,8 +64,50 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: c4572b4a7991db44a8b5b1a3c89ef2be, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4234029106247020915, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3820386772537708153, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2960199888206822006}
+    - targetCorrespondingSourceObject: {fileID: 3820386772537708153, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4336064982879936347}
   m_SourcePrefab: {fileID: 100100000, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+--- !u!1 &84130743881168755 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3820386772537708153, guid: aa64840edf2e7f442ae21c6e4a434c27, type: 3}
+  m_PrefabInstance: {fileID: 3760041628342941962}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2960199888206822006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84130743881168755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fd54ce6061e8bf45b3dbcebd94f2dd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateMachineManager
+  stateMachine_SO: {fileID: 11400000, guid: 2c3d6711412477a48af6c47d8a078d35, type: 2}
+--- !u!114 &4336064982879936347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84130743881168755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba47b52259c7f6b44ab27c3970722285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharlieController
+  player: {fileID: 0}
+  speed: 3
+  chaseDistanceThreshold: 10
+  chaseTimer: 20
+  monsterConf: {fileID: 11400000, guid: 1b31fcc3657fe0843b6b175646e7f679, type: 2}

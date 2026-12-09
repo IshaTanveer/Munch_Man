@@ -32,4 +32,8 @@ public partial class GridManager
         GridCell cell = gridRenderer.GetCellPosition(position);
         return gridRenderer.GetCellCenter(cell);
     }
+    public Vector3 GetNonWalkablePos()
+    {
+        return gridRenderer.GetWorldPosition(new GridCell(0, 0));
+    }
 }
