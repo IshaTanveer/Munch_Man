@@ -6,7 +6,9 @@ public class StateMachineManager : MonoBehaviour
     StateContext context;
     void Start()
     {
-        context = new StateContext();
+        LevelManager levelManager = GameObject.FindWithTag("LevelManager").GetComponent<LevelManager>();
+        if(levelManager == null) throw new System.Exception("LevelManager not found.");
+        context = new StateContext(levelManager);
         currentState = stateMachine_SO.initialState;
         currentState.Enter(gameObject, context);
     }
@@ -14,8 +16,9 @@ public class StateMachineManager : MonoBehaviour
     {
         foreach (var transition in stateMachine_SO.transitions_SO)
         {
+            if(currentState != transition.fromState) continue;
             //check if we need to transition 
-            if(transition.ShouldTransition(gameObject, context) && currentState == transition.fromState)
+            if(transition.ShouldTransition(gameObject, context))
             {
                 currentState.Exit(gameObject, context);
                 currentState = transition.toState;

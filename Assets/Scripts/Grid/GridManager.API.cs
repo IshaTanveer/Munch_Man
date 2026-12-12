@@ -15,7 +15,13 @@ public partial class GridManager
     {
         GridCell neighbourCell = GetNeighbourCell(playerPosition, moveDir); 
         GridObject gridObject = grid.GetGridObject(neighbourCell);
-        return gridObject.type == GridObjectType.Path;
+        return gridObject.type == GridObjectType.Path; //walkable if the neighbour cell is a path (for player only)
+    }
+    public bool IsNeighbourCellAIWalkable(Vector3 playerPosition, Vector2 moveDir)
+    {
+        GridCell neighbourCell = GetNeighbourCell(playerPosition, moveDir); 
+        GridObject gridObject = grid.GetGridObject(neighbourCell);
+        return (gridObject.type == GridObjectType.Path) || (gridObject.type == GridObjectType.Chamber); //walkable if the neighbour cell is a path or chamber (for AI)
     }
     public GridCell GetNeighbourCell(Vector3 playerPosition, Vector2 moveDir)
     {

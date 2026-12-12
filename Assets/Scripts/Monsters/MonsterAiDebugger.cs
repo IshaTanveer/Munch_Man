@@ -36,7 +36,7 @@ public class MonsterAiDebugger : MonoBehaviour
         int count = 100;
         while (finalTargetpos != currentTarget.currentTargetpos && count > 0)
         {
-            currentTarget = MonsterAINavigation.GetNextInterMediateTarget(currentTarget.currentDirection, currentTarget.currentTargetpos, finalTargetpos);
+            currentTarget = MonsterAINavigation.GetNextDefaultTarget(currentTarget.currentDirection, currentTarget.currentTargetpos, finalTargetpos);
             Paths.Add(currentTarget);
             count--;
         }

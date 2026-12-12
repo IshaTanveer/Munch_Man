@@ -19,4 +19,4 @@ public class GridObject // Represents  a single gridcell
         return "GridObject " + cellPosition;
     }
 }
-public enum GridObjectType {Wall, Path, Empty}
+public enum GridObjectType {Wall, Path, Chamber, Empty}

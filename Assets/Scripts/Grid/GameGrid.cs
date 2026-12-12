@@ -29,9 +29,20 @@ public class GameGrid
             }
         }
     }
+    public GridCell ConvertToValidCell(GridCell CellToConvert)
+    {
+        if(IsValidCell(CellToConvert)) return CellToConvert;
+        int xVal = CellToConvert.X;
+        int yVal = CellToConvert.Y;
+        if(xVal < 0) xVal = 0;
+        if(xVal >= width) xVal = width - 1;
+        if(yVal < 0) yVal = 0;
+        if(yVal >= height) yVal = height - 1;
+        return new GridCell(xVal, yVal);
+    }
     public bool IsValidCell(GridCell cell)
     {
-        if(cell.X > Width || cell.Y > height) return false;
+        if(cell.X >= width || cell.Y >= height) return false;
         if(cell.X < 0 || cell.Y < 0) return false;
         return true;
     }
@@ -59,8 +70,8 @@ public class GameGrid
             default:
             throw new System.Exception("Invalid Direction in the GetNeighbourCell");
         }
-        if(!IsValidCell(neighbourCell)) throw new System.Exception("Neighbour Cell is outside the bounds of the grid.");
-        return neighbourCell;
+        //if(!IsValidCell(neighbourCell)) throw new System.Exception("Neighbour Cell is outside the bounds of the grid.");
+        return ConvertToValidCell(neighbourCell);
     }
 }
 public readonly struct GridCell

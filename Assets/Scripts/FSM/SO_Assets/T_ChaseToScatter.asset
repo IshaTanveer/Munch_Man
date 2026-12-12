@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11b1fd082a567f041816921ca3b82323, type: 3}
+  m_Name: T_ChaseToScatter
+  m_EditorClassIdentifier: Assembly-CSharp::T_ChaseToScatter
+  fromState: {fileID: 11400000, guid: 2408219681554e4489a0bc98c15fc5e6, type: 2}
+  toState: {fileID: 11400000, guid: d55619c616f92b64bafcc9d3703046c3, type: 2}

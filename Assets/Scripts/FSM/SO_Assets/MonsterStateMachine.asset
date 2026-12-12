@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c23f3d0164d8e940997663ba40f731f, type: 3}
   m_Name: MonsterStateMachine
   m_EditorClassIdentifier: Assembly-CSharp::StateMachine_SO
-  initialState: {fileID: 11400000, guid: 2408219681554e4489a0bc98c15fc5e6, type: 2}
-  transitions_SO: []
+  initialState: {fileID: 11400000, guid: d55619c616f92b64bafcc9d3703046c3, type: 2}
+  transitions_SO:
+  - {fileID: 11400000, guid: 539354b9e8dee9441a504cff6ca7a4de, type: 2}
+  - {fileID: 11400000, guid: 0eeec7270f614a645be94b245d0cdc77, type: 2}

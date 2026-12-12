@@ -55,6 +55,10 @@ public partial class GridManager : MonoBehaviour //initialize and visualize our 
             {
                 gridObject.type = GridObjectType.Path;
             }
+            if(tileType == typeof(ChamberRuleTile))
+            {
+                gridObject.type = GridObjectType.Chamber;
+            }
         }
     }
     #if UNITY_EDITOR
@@ -96,6 +100,14 @@ public partial class GridManager : MonoBehaviour //initialize and visualize our 
                 wallTextStyle.alignment = TextAnchor.MiddleCenter;
                 wallTextStyle.fontStyle = FontStyle.Bold;
                 Handles.Label(cellCenter, $"Path", wallTextStyle);
+            }
+            if(gridObject.type == GridObjectType.Chamber)
+            {
+                GUIStyle chamberTextStyle = new GUIStyle();
+                chamberTextStyle.normal.textColor = Color.magenta;
+                chamberTextStyle.alignment = TextAnchor.MiddleCenter;
+                chamberTextStyle.fontStyle = FontStyle.Bold;
+                Handles.Label(cellCenter, $"Chamber", chamberTextStyle);
             }
             else if(gridObject.type == GridObjectType.Empty)
             {

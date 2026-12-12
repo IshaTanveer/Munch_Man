@@ -19,8 +19,8 @@ public class GridRenderer
     {
         Vector3 cellPosition = position - origin;
         var cellCandidate =  new GridCell(Mathf.FloorToInt(cellPosition.x), Mathf.FloorToInt(cellPosition.y));
-        if(!grid.IsValidCell(cellCandidate)) throw new System.Exception("current cell is outside the bounds of the grid.");
-        return cellCandidate;
+        
+        return grid.ConvertToValidCell(cellCandidate);
     }
     public Direction GetDirection(Vector2 moveInput)
     {
