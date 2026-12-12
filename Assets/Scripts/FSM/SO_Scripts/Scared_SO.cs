@@ -7,19 +7,21 @@ public class Scared_SO : State_SO
     {
         owner.GetComponent<MonsterAnimator>().EnterScaredState();
         owner.GetComponent<MonsterController>().GetNextIntermediateTarget = MonsterAINavigation.GetNextRandomTarget;
-        context.timer = 10.0f;
+        owner.GetComponent<CollisionDetection>().enabled = true;
     }
     public override void UpdateState(GameObject owner, StateContext context)
     {
         context.timer -= Time.deltaTime;
-        if(context.timer < 3.0f)
+        if(context.levelManager.ScaredTime < 3.0f && !context.ScaredTimeout)
         {
             owner.GetComponent<MonsterAnimator>().SetScaredTimeout();
+            context.ScaredTimeout = true;
         }
     }
     public override void Exit(GameObject owner, StateContext context)
     {
-        owner.GetComponent<MonsterAnimator>().HandleScaredState(false);
-        context.timer = 0f;
+        owner.GetComponent<MonsterAnimator>().ExitScaredState();
+        context.ScaredTimeout = false;
+        owner.GetComponent<CollisionDetection>().enabled = false;
     }
 }

@@ -14,6 +14,7 @@ public class MonsterController : MonoBehaviour{
     [SerializeField] MonsterConf_SO monsterConf;
     GridManager gridManager;
     public MonsterConf_SO MonsterConf => monsterConf;
+    public bool IsEaten {get; set;}
     public float ChaseDistanceThreshold {
         get => chaseDistanceThreshold;
         set => chaseDistanceThreshold = value;

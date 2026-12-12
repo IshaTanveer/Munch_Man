@@ -22,18 +22,24 @@ public class Eaten_SO : State_SO
     public override void UpdateState(GameObject owner, StateContext context)
     {
         Vector3 currentPosition = owner.transform.position;
-
-        if(HasReachedFinalPos(context)) return;
-        if(Vector2.Distance(currentPosition, context.currentPos) < 0.1f && !HasReachedFinalPos(context))
+        MonsterController monster = owner.GetComponent<MonsterController>();
+        if(Vector2.Distance(currentPosition, context.currentPos) > 0.1f) return;
+        if(context.currentPosIndex >= context.numOfChamberPts - 1)
         {
-            context.currentPosIndex++;
-            context.currentPos = context.ChamberPts[context.currentPosIndex];
-            owner.GetComponent<MonsterController>().FinalTarget = context.currentPos;
+            monster.IsEaten = false;
+            return;
         }
+        context.currentPosIndex++;
+        context.currentPos = context.ChamberPts[context.currentPosIndex];
+        monster.FinalTarget = context.currentPos;
+        
     }
     public override void Exit(GameObject owner, StateContext context)
     {
         owner.GetComponent<MonsterAnimator>().HandleEatenState(false);
+        MonsterController monsterController = owner.GetComponent<MonsterController>();
+        monsterController.GetNextIntermediateTarget = MonsterAINavigation.GetNextDefaultTarget;
+        
     }
     bool HasReachedFinalPos(StateContext context)
     {

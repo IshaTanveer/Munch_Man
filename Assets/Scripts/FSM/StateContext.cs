@@ -5,6 +5,8 @@ public class StateContext
     public LevelManager levelManager;
     public Vector2 currentPatrolPoint;
     public float timer;
+    //Scared stuff here
+    public bool ScaredTimeout = false;
     //eaten state stuff
     public List <Vector3> ChamberPts;
     public Vector3 currentPos;

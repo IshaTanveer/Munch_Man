@@ -39,6 +39,10 @@ public class MonsterAnimator : MonoBehaviour
         HandleScaredState(true);
         animator.SetTrigger("ScaredTime");
     }
+    public void ExitScaredState()
+    {
+        HandleScaredState(false);
+    }
     public void SetScaredTimeout(){
         animator.SetTrigger("ScaredTimeout");
     }
