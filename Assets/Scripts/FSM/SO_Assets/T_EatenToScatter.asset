@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05e21b55ae16b4848868e08cb84fc96e, type: 3}
   m_Name: T_EatenToScatter
   m_EditorClassIdentifier: Assembly-CSharp::T_EatenToScatter
-  fromState: {fileID: 0}
-  toState: {fileID: 0}
+  fromState: {fileID: 11400000, guid: 37ec5854ea21f0a458fc582cc7143e2e, type: 2}
+  toState: {fileID: 11400000, guid: d55619c616f92b64bafcc9d3703046c3, type: 2}

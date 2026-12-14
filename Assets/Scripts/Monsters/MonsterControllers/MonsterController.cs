@@ -1,7 +1,8 @@
 using UnityEngine;
 using System;
 
-public class MonsterController : MonoBehaviour{
+public class MonsterController : MonoBehaviour, IPortable
+{
     public event Action<Vector2> OnDirectionChanged;
     Vector2 currentTarget;
     [SerializeField] private Transform player;
@@ -13,6 +14,7 @@ public class MonsterController : MonoBehaviour{
     Vector2 finalTarget;
     [SerializeField] MonsterConf_SO monsterConf;
     GridManager gridManager;
+    LevelManager levelManager;
     public MonsterConf_SO MonsterConf => monsterConf;
     public bool IsEaten {get; set;}
     public float ChaseDistanceThreshold {
@@ -43,6 +45,7 @@ public class MonsterController : MonoBehaviour{
     public GetNextTarget GetNextIntermediateTarget { get; set; }
     void Start()
     {
+        levelManager =  GameObject.FindWithTag("LevelManager").GetComponent<LevelManager>();
         gridManager = GridManager.Instance;
         FinalTarget = gridManager.GetNonWalkablePos();
         GetNextIntermediateTarget = MonsterAINavigation.GetNextDefaultTarget;
@@ -64,5 +67,24 @@ public class MonsterController : MonoBehaviour{
         
         CurrentDirection = result.newDir;
         currentTarget = result.newTarget;
+    }
+
+    public void Teleport(Vector3 portalPos, Vector2Int EntryDir)
+    {
+        Vector3 portal1 = gridManager.GetCurrentCellPosition(levelManager.Conf_Portal.portal1);
+        Vector3 portal2 = gridManager.GetCurrentCellPosition(levelManager.Conf_Portal.portal2);
+        portalPos = gridManager.GetCurrentCellPosition(portalPos);
+        if (portalPos == portal1)
+        {
+            Vector3 cellNextToPortal1 = gridManager.GetNeighbourPosition(portal2, EntryDir);
+            transform.position = cellNextToPortal1 + new Vector3(EntryDir.x, EntryDir.y, 0) * 0.2f;
+            GetIntermediateTarget(transform.position, finalTarget);
+        }
+        if (portalPos == portal2)
+        {
+            Vector3 cellNextToPortal2 = gridManager.GetNeighbourPosition(portal1, EntryDir);
+            transform.position = cellNextToPortal2 + new Vector3(EntryDir.x, EntryDir.y, 0) * 0.2f;
+            GetIntermediateTarget(transform.position, finalTarget);
+        }
     }
 }

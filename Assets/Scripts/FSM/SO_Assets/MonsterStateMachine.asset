@@ -16,3 +16,10 @@ MonoBehaviour:
   transitions_SO:
   - {fileID: 11400000, guid: 539354b9e8dee9441a504cff6ca7a4de, type: 2}
   - {fileID: 11400000, guid: 0eeec7270f614a645be94b245d0cdc77, type: 2}
+  - {fileID: 11400000, guid: aabfcd32c7c4a7d459e2c8b14dec01a6, type: 2}
+  - {fileID: 11400000, guid: f55133f750a5ac24ba9474c95719a83d, type: 2}
+  - {fileID: 11400000, guid: fa89e799132e385409f4a5254e14d32e, type: 2}
+  - {fileID: 11400000, guid: ad38c4c738c9fea4c8706cce827f7f66, type: 2}
+  - {fileID: 11400000, guid: dfba380f2e210774689da1da54587c0a, type: 2}
+  - {fileID: 11400000, guid: 0d08eeb9a92613546a6cfb1d4f18d354, type: 2}
+  - {fileID: 11400000, guid: 555c257a72abb0a4b8e002cf080b3d8b, type: 2}

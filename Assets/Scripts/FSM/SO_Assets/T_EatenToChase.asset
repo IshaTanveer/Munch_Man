@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e34a258ff18c4d47a61ff37f846c3d3, type: 3}
   m_Name: T_EatenToChase
   m_EditorClassIdentifier: Assembly-CSharp::T_EatenToChase
-  fromState: {fileID: 0}
-  toState: {fileID: 0}
+  fromState: {fileID: 11400000, guid: 37ec5854ea21f0a458fc582cc7143e2e, type: 2}
+  toState: {fileID: 11400000, guid: 2408219681554e4489a0bc98c15fc5e6, type: 2}

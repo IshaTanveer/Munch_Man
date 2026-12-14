@@ -1,11 +1,13 @@
 using System;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IPortable
 {
     [SerializeField] float speed = 3.0f;
     private bool shouldMove = false;
+    LevelManager levelManager;
     //Vector2 moveInput;
     Vector2 previousInputDir;
     Vector2 currentInputDir;
@@ -22,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
         previousInputDir = Vector2.right;
         playerSize = GetComponent<SpriteRenderer>().bounds.size.x;
         grid = GridManager.Instance;
+        levelManager =  GameObject.FindWithTag("LevelManager").GetComponent<LevelManager>();
     }
     void Update()
     {
@@ -93,5 +96,28 @@ public class PlayerMovement : MonoBehaviour
             return grid.GetNeighbourPosition(transform.position, moveDir);
         }
         return grid.GetCurrentCellPosition(transform.position);
+    }
+
+    public void Teleport(Vector3 portalPos, Vector2Int EntryDir)
+    {
+        Vector3 portal1 = grid.GetCurrentCellPosition(levelManager.Conf_Portal.portal1);
+        Vector3 portal2 = grid.GetCurrentCellPosition(levelManager.Conf_Portal.portal2);
+        portalPos = grid.GetCurrentCellPosition(portalPos);
+
+        previousInputDir = EntryDir;
+        currentInputDir = EntryDir;
+        if (portalPos == portal1)
+        {
+            Vector3 cellNextToPortal1 = grid.GetNeighbourPosition(portal2, EntryDir);
+            transform.position = cellNextToPortal1 + new Vector3(EntryDir.x, EntryDir.y, 0) * 0.1f;
+            moveTarget = grid.GetNeighbourPosition(cellNextToPortal1, EntryDir);
+        }
+        if (portalPos == portal2)
+        {
+            Vector3 cellNextToPortal2 = grid.GetNeighbourPosition(portal1, EntryDir);
+            transform.position = cellNextToPortal2 + new Vector3(EntryDir.x, EntryDir.y, 0) * 0.1f;
+            moveTarget = grid.GetNeighbourPosition(cellNextToPortal2, EntryDir);
+        }
+        OnDirectionChanged?.Invoke(EntryDir);
     }
 }

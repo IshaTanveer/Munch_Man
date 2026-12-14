@@ -42,4 +42,12 @@ public partial class GridManager
     {
         return gridRenderer.GetWorldPosition(new GridCell(0, 0));
     }
+    public GridObject[,] GetGridObjects()
+    {
+        return grid.GetGridObjects();
+    }
+    public Vector3 GetWorldPos(GridCell cell)
+    {
+        return gridRenderer.GetCellCenter(cell);
+    }
 }
