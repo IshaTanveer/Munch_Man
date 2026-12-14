@@ -13,11 +13,17 @@ public class PlayerAnimator : MonoBehaviour
     {
         //playerMovement.OnMoveStateChanged += HandleMovingState;
         playerMovement.OnDirectionChanged += HandleDirectionState;
+        GameEvents.OnPlayerDead += HandlePlayerDead;
     }
     void OnDisable()
     {
         //playerMovement.OnMoveStateChanged -= HandleMovingState;
         playerMovement.OnDirectionChanged -= HandleDirectionState;
+        GameEvents.OnPlayerDead -= HandlePlayerDead;
+    }
+    void HandlePlayerDead()
+    {
+        animator.SetTrigger("PlayerDead");
     }
     public void HandleMovingState(bool isMoving)
     {

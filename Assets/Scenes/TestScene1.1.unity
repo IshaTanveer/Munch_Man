@@ -12212,6 +12212,7 @@ GameObject:
   - component: {fileID: 891213639}
   - component: {fileID: 891213641}
   - component: {fileID: 891213640}
+  - component: {fileID: 891213642}
   m_Layer: 0
   m_Name: collider
   m_TagString: Player
@@ -12307,6 +12308,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &891213642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891213638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3960f57d74014c04d919f06fbef43b1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EatPlayer
 --- !u!1 &909559298 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 84130743881168755, guid: 889f9fdbca275534e91de6a53a704c1d, type: 3}
@@ -12327,6 +12340,7 @@ GameObject:
   - component: {fileID: 988363109}
   - component: {fileID: 988363110}
   - component: {fileID: 988363111}
+  - component: {fileID: 988363112}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -12343,9 +12357,9 @@ Transform:
   m_GameObject: {fileID: 988363102}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.5, z: 0}
+  m_LocalPosition: {x: 2.07, y: 2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 891213639}
   m_Father: {fileID: 0}
@@ -12611,6 +12625,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a4d5c6ea988a5479f4911378cf9fe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+--- !u!114 &988363112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 988363102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62bba898a365e0b48be8e9934e00f51f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  lives: 3
 --- !u!1001 &1050083887
 PrefabInstance:
   m_ObjectHideFlags: 0

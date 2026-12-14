@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
@@ -22,6 +23,14 @@ public class LevelManager : MonoBehaviour
     public void DecreaseChaseTimer() => ChaseTime -= Time.deltaTime;
     public void DecreaseScaredTimer() => scaredTime -= Time.deltaTime;
     public MonsterLevelState CurrentState => currentState;
+    void OnEnable()
+    {
+        GameEvents.OnSuperCookieEaten += SetToScared;
+    }
+    void OnDisable()
+    {
+        GameEvents.OnSuperCookieEaten -= SetToScared;
+    }
     void Start()
     {
         CreatePortal();
@@ -85,6 +94,10 @@ public class LevelManager : MonoBehaviour
         GameObject portalGO = Instantiate(portalPrefab, portal, Quaternion.identity);
         portalGO.GetComponent<Portal>().EntryDirOther = portalEntryDir;
         portalGO.transform.parent = this.transform;
+    }
+    private void SetToScared()
+    {
+        currentState = MonsterLevelState.Scared;
     }
 }
 public enum MonsterLevelState {Scatter, Chase, Scared}
