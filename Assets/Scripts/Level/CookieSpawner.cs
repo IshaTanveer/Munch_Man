@@ -2,7 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class CookieSpawner : MonoBehaviour
+public class CookieSpawner : ResetableBehaviour
 {
     [SerializeField] GameObject cookiePrefab;
     [SerializeField] GameObject superCookiePrefab;
@@ -35,5 +35,15 @@ public class CookieSpawner : MonoBehaviour
                 cookie.transform.parent = gameObject.transform;
             }
         }
+    }
+
+    public override void Reset()
+    {
+        
+    }
+    public override void LateReset()
+    {
+        base.LateReset();
+        SpawnCookies();
     }
 }

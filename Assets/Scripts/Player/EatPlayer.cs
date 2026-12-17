@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EatPlayer : MonoBehaviour
+public class EatPlayer : ResetableBehaviour
 {
     LevelManager levelManager;
     void Start()
@@ -11,7 +11,9 @@ public class EatPlayer : MonoBehaviour
     {
         if(ShouldEatPlayer(other) && GetComponent<EatPlayer>().enabled)
         {
-            GameEvents.PlayerDead();
+            Player player = GetComponentInParent<Player>();
+            player.HandlePlayerDeath();
+            GameEvents.PlayerDead(player.Lives);
         }
     }
     bool ShouldEatPlayer(Collider2D other)
@@ -20,5 +22,10 @@ public class EatPlayer : MonoBehaviour
         bool isEaten = other.gameObject.GetComponent<MonsterController>().IsEaten;
         bool isScared = levelManager.CurrentState == MonsterLevelState.Scared;
         return !isEaten && !isScared;
+    }
+
+    public override void Reset()
+    {
+        
     }
 }

@@ -1,27 +1,29 @@
-using Unity.VisualScripting;
+using System;
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player : ResetableBehaviour
 {
     [SerializeField] int lives = 3;
+    
+    public event Action<int> OnLivesUpdated;
     public int Lives
     {
         get => lives;
         set
         {
             lives = value;
-            Debug.Log("Life Lost");
+            OnLivesUpdated?.Invoke(lives);
+            if(lives == 0) {
+                GameEvents.GameOver();
+            }
         }
     }
-    void OnEnable()
+
+    public override void Reset()
     {
-        GameEvents.OnPlayerDead += HandlePlayerDeath;
+        Lives = 3;
     }
-    void OnDisable()
-    {
-        GameEvents.OnPlayerDead -= HandlePlayerDeath;
-    }
-    void HandlePlayerDeath()
+    public void HandlePlayerDeath()
     {
         Lives--;
     }

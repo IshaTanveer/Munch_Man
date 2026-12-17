@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class LevelManager : MonoBehaviour
+public class LevelManager : ResetableBehaviour
 {
     [SerializeField] private Conf_Portal conf_Portal;
     [SerializeField] private Conf_Cookie conf_Cookie;
@@ -97,7 +97,20 @@ public class LevelManager : MonoBehaviour
     }
     private void SetToScared()
     {
+        //currentState = MonsterLevelState.Scared;
+        if (currentState != MonsterLevelState.Scared)
+        lastState = currentState;   // remember where to return to
         currentState = MonsterLevelState.Scared;
+        ResetScaredTimer();
+    }
+
+    public override void Reset()
+    {
+        currentState = MonsterLevelState.Scatter;
+        lastState = MonsterLevelState.Scatter;
+        ResetChaseTimer();
+        ResetScaredTimer();
+        ResetScatterTimer();
     }
 }
 public enum MonsterLevelState {Scatter, Chase, Scared}

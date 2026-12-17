@@ -10,7 +10,7 @@ public class GameStateEditor : Editor
         if(GUILayout.Button("Game Start"))
         {
             GameEvents.GameStart();
-            UnityEngine.Debug.Log("Game Started!");
+            //Debug.Log("Game Started!");
         }
         if(GUILayout.Button("Game Restart"))
         {

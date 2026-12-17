@@ -21,7 +21,7 @@ public class PlayerAnimator : MonoBehaviour
         playerMovement.OnDirectionChanged -= HandleDirectionState;
         GameEvents.OnPlayerDead -= HandlePlayerDead;
     }
-    void HandlePlayerDead()
+    void HandlePlayerDead(int lives)
     {
         animator.SetTrigger("PlayerDead");
     }

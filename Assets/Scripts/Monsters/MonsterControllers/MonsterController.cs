@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 
-public class MonsterController : MonoBehaviour, IPortable
+public class MonsterController : ResetableBehaviour, IPortable
 {
     public event Action<Vector2> OnDirectionChanged;
     Vector2 currentTarget;
@@ -86,5 +86,14 @@ public class MonsterController : MonoBehaviour, IPortable
             transform.position = cellNextToPortal2 + new Vector3(EntryDir.x, EntryDir.y, 0) * 0.2f;
             GetIntermediateTarget(transform.position, finalTarget);
         }
+    }
+
+    public override void Reset()
+    {
+        transform.position = monsterConf.SpawnPosition;
+
+        FinalTarget = gridManager.GetNonWalkablePos();
+        GetNextIntermediateTarget = MonsterAINavigation.GetNextDefaultTarget;
+        GetIntermediateTarget(transform.position, finalTarget);
     }
 }

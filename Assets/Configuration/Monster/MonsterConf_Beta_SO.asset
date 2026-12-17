@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ebf261d55c14d74897e8c81dc1cf757, type: 3}
   m_Name: MonsterConf_Beta_SO
   m_EditorClassIdentifier: Assembly-CSharp::MonsterConf_SO
+  SpawnPosition: {x: -9, y: -0.25, z: 0}
   ChamberPts:
   - {x: -0.5, y: 2.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}

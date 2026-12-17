@@ -6,8 +6,10 @@ public abstract class ResetableBehaviour : MonoBehaviour
     void Awake()
     {
         resetManager = GameObject.FindWithTag("LevelManager").GetComponent<ResetManager>();
+        RegisterObjects();
     }
-    public abstract void reset();
+    public abstract void Reset();
+    public virtual void LateReset(){}
     void RegisterObjects()
     {
         resetManager.RegisterObjects(this);

@@ -1,12 +1,14 @@
 using UnityEngine;
-public class StateMachineManager : MonoBehaviour
+public class StateMachineManager : ResetableBehaviour
 {
     public StateMachine_SO stateMachine_SO;
     State_SO currentState;
     StateContext context;
+    LevelManager levelManager;
+
     void Start()
     {
-        LevelManager levelManager = GameObject.FindWithTag("LevelManager").GetComponent<LevelManager>();
+        levelManager = GameObject.FindWithTag("LevelManager").GetComponent<LevelManager>();
         if(levelManager == null) throw new System.Exception("LevelManager not found.");
         context = new StateContext(levelManager);
         currentState = stateMachine_SO.initialState;
@@ -28,6 +30,11 @@ public class StateMachineManager : MonoBehaviour
 
         }
         currentState?.UpdateState(gameObject, context);
-        
+    }
+    public override void Reset()
+    {
+        context = new StateContext(levelManager);
+        currentState = stateMachine_SO.initialState;
+        currentState.Enter(gameObject, context);
     }
 }

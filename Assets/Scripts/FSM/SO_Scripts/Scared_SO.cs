@@ -12,10 +12,19 @@ public class Scared_SO : State_SO
     public override void UpdateState(GameObject owner, StateContext context)
     {
         context.timer -= Time.deltaTime;
-        if(context.levelManager.ScaredTime < 3.0f && !context.ScaredTimeout)
+
+        float time = context.levelManager.ScaredTime;
+        MonsterAnimator animator = owner.GetComponent<MonsterAnimator>();
+
+        if(time < 3.0f && !context.ScaredTimeout)
         {
-            owner.GetComponent<MonsterAnimator>().SetScaredTimeout();
+            animator.SetScaredTimeout();
             context.ScaredTimeout = true;
+        }
+        else if (time >= 3.0f && context.ScaredTimeout)                       
+        {
+            animator.ClearScaredTimeout();                                     
+            context.ScaredTimeout = false;                                 
         }
     }
     public override void Exit(GameObject owner, StateContext context)

@@ -3,7 +3,7 @@ using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour, IPortable
+public class PlayerMovement : ResetableBehaviour, IPortable
 {
     [SerializeField] float speed = 3.0f;
     private bool shouldMove = false;
@@ -14,13 +14,27 @@ public class PlayerMovement : MonoBehaviour, IPortable
     Vector2 moveTarget;
     float playerSize;
     GridManager grid;
+    [SerializeField] PlayerConf_SO playerConf;
     //public event Action<bool> OnMoveStateChanged;
     public event Action<Vector2> OnDirectionChanged;
     public Vector2 PlayerDirection => currentInputDir;
+    public Vector2 CurrentInputDir
+    {
+        get => currentInputDir;
+        set
+        {
+            currentInputDir = value;
+            OnDirectionChanged?.Invoke(currentInputDir);
+        }
+    }
+    void OnDisable()
+    {
+       OnDirectionChanged?.Invoke(Vector2.zero); 
+    }
     void Start()
     {
         shouldMove = true;
-        currentInputDir = Vector2.right;
+        CurrentInputDir = Vector2.right;
         previousInputDir = Vector2.right;
         playerSize = GetComponent<SpriteRenderer>().bounds.size.x;
         grid = GridManager.Instance;
@@ -35,7 +49,7 @@ public class PlayerMovement : MonoBehaviour, IPortable
         if (!shouldMove) return;
 
         if (!grid.HasReachedCellCenter(previousInputDir, transform.position)) moveTarget = GetTarget(previousInputDir);
-        else moveTarget = GetTarget(currentInputDir);
+        else moveTarget = GetTarget(CurrentInputDir);
         Move();
     }
 
@@ -62,24 +76,23 @@ public class PlayerMovement : MonoBehaviour, IPortable
 
         //fix for when oscillating, when player only needs to switch direction
         HandleDirectionsSwitch(newDirection);
-        OnDirectionChanged?.Invoke(newDirection);
         
     }
     void HandleDirectionsSwitch(Vector2 moveDir)
     {
-        previousInputDir = currentInputDir;//turn
-        currentInputDir = moveDir; //direction switch
+        previousInputDir = CurrentInputDir;//turn
+        CurrentInputDir = moveDir; //direction switch
         if (ShouldSwitchDirection())
         {
             previousInputDir = moveDir;
-            currentInputDir = moveDir;
+            CurrentInputDir = moveDir;
         }
     }
     bool ShouldSwitchDirection() //to find if it is a direction switch 
     {
-        if(currentInputDir == previousInputDir) return false;
-        if(Mathf.Abs(previousInputDir.x) != Mathf.Abs(currentInputDir.x) ||
-           Mathf.Abs(previousInputDir.y) != Mathf.Abs(currentInputDir.y)) return false;
+        if(CurrentInputDir == previousInputDir) return false;
+        if(Mathf.Abs(previousInputDir.x) != Mathf.Abs(CurrentInputDir.x) ||
+           Mathf.Abs(previousInputDir.y) != Mathf.Abs(CurrentInputDir.y)) return false;
         return true;
     }
     bool IsValidDirection(Vector2 dir)
@@ -105,7 +118,7 @@ public class PlayerMovement : MonoBehaviour, IPortable
         portalPos = grid.GetCurrentCellPosition(portalPos);
 
         previousInputDir = EntryDir;
-        currentInputDir = EntryDir;
+        CurrentInputDir = EntryDir;
         if (portalPos == portal1)
         {
             Vector3 cellNextToPortal1 = grid.GetNeighbourPosition(portal2, EntryDir);
@@ -118,6 +131,14 @@ public class PlayerMovement : MonoBehaviour, IPortable
             transform.position = cellNextToPortal2 + new Vector3(EntryDir.x, EntryDir.y, 0) * 0.1f;
             moveTarget = grid.GetNeighbourPosition(cellNextToPortal2, EntryDir);
         }
-        OnDirectionChanged?.Invoke(EntryDir);
+    }
+
+    public override void Reset()
+    {
+        transform.position = playerConf.SpawnPosition;
+
+        shouldMove = true;
+        CurrentInputDir = Vector2.right;
+        previousInputDir = Vector2.right;
     }
 }
